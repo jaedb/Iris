@@ -73,7 +73,7 @@ class IrisSystemThread(Thread):
         lines = ""
         while True:
             line = process.stdout.readline()
-            if process.poll() is not None:
+            if not line and process.poll() is not None:
                 break
             if line:
                 logger.info(line)
