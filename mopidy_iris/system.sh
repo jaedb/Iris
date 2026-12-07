@@ -26,16 +26,21 @@ elif [[ $1 = "restart" ]]; then
 	fi
 
 elif [[ $1 = "local_scan" ]]; then
-	START=$(date +%s)
 	if $IS_CONTAINER; then
 		if [ -n "$IRIS_CONFIG_LOCATION" ]; then
-			SCAN=$(mopidy --config $IRIS_CONFIG_LOCATION local scan)
+			MOPIDY_CMD="mopidy --config $IRIS_CONFIG_LOCATION"
 		else
-			SCAN=$(mopidy --config /config/mopidy.conf local scan)
+			MOPIDY_CMD="mopidy --config /config/mopidy.conf"
 		fi
 	else
-		SCAN=$(sudo mopidyctl local scan)
+		MOPIDY_CMD="sudo mopidyctl"
 	fi
+	if ! $MOPIDY_CMD local scan --help > /dev/null 2>&1; then
+		echo -e "Mopidy-Local could not be determined as available"
+		exit 1
+	fi
+	START=$(date +%s)
+	SCAN=$($MOPIDY_CMD local scan)
 	echo -e "Completed in $(($(date +%s) - $START)) seconds"
 
 elif [[ $1 = "check" ]]; then
