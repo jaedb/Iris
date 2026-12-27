@@ -161,7 +161,7 @@ export default class DropdownField extends React.Component {
               <span className="dropdown-field__label__name">
                 {name}
               </span>
-              {this.isMultiSelect() ? ` (${selectedOptions.length})` : null}
+              {this.isMultiSelect() ? ` (${selectedOptions.length}/${optionsProp.length})` : null}
             </span>
           )}
         </div>

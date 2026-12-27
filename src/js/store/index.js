@@ -57,6 +57,7 @@ let initialState = {
     suppressed_broadcasts: [],
     grid_glow_enabled: true,
     sort: {},
+    search_excluded_providers: [],
   },
   mopidy: {
     connected: false,

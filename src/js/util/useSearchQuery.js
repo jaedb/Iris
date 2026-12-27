@@ -10,8 +10,13 @@ const useSearchQuery = () => {
   const allProviders = useSelector(
     ({ mopidy: { uri_schemes } }) => uri_schemes || []
   ).map((str) => str.replace(/:/g,''));
+  const excludedProviders = useSelector(
+    ({ ui: { search_excluded_providers } }) => search_excluded_providers || []
+  );
+  const includedProviders = allProviders.filter((str) => !excludedProviders.includes(str));
+  const defaultProviders = includedProviders.length ? includedProviders : [...allProviders];
   const providers = rawProviders == 'all'
-                    ? [...allProviders]
+                    ? defaultProviders
                     : rawProviders.split(',').filter((str) => allProviders.indexOf(str) > -1);
   const providersString = providers.join(',');
 
@@ -20,6 +25,7 @@ const useSearchQuery = () => {
     type,
     providers,
     allProviders,
+    excludedProviders,
     providersString,
   }
 };
