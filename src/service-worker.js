@@ -6,6 +6,7 @@ const blacklist = [
   'me/albums',
   'me/following',
   'refresh_spotify_token',
+  'update_check',
 ];
 function inBlacklist(url) {
   for (const item of blacklist) {
