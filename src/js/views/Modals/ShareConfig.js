@@ -122,6 +122,7 @@ const ShareConfig = () => {
         'wide_scrollbars_enabled',
         'hide_scrollbars',
         'grid_glow_enabled',
+        'search_tracks_first',
         'sort',
         'initial_setup_complete',
       ],

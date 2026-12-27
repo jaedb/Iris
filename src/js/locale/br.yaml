@@ -328,6 +328,7 @@ search:
     more: 'Todas as playlists (%{count})'
   tracks:
     title: Faixas
+    more: 'Todas as faixas (%{count})'
 track:
   title: Faixa
   title_window: '%{name} por %{artists} (track)'
@@ -366,6 +367,7 @@ settings:
       wide_scrollbars: Use barras de rolagem largas
       grid_glow: Efeito brilhante nas miniaturas
       grid_glow_tooltip: Desative o efeito para dispositivos lentos ou navegadores antigos
+      search_tracks_first: Mostrar as faixas primeiro nos resultados da busca
     reporting:
       label: Etiquetas
       sublabel: Permitir etiquetas de estatisticas de uso anônimo

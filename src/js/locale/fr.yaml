@@ -353,6 +353,7 @@ search:
     more: 'Toutes les listes de lecture (%{count})'
   tracks:
     title: Morceaux
+    more: 'Tous les morceaux (%{count})'
 track:
   title: Morceau
   title_window: '%{name} par %{artists} (morceau)'
@@ -391,6 +392,7 @@ settings:
       touch_events_tooltip: Autoriser les changements de morceau par balayage de l'écran
       grid_glow: Effet incandescent sur les vignettes
       grid_glow_tooltip: Désactiver l'effet sur les appareils à faible puissance ou les anciens navigateurs
+      search_tracks_first: Afficher les morceaux en premier dans les résultats de recherche
     scrolling:
       label: Barres de défilement
       wide: Larges

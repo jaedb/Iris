@@ -354,6 +354,7 @@ search:
     more: '所有播放列表 (%{count})'
   tracks:
     title: 曲目
+    more: '所有曲目 (%{count})'
 track:
   title: 曲目
   title_window: '%{name} 来自 %{artists} (曲目)'
@@ -392,6 +393,7 @@ settings:
       touch_events_tooltip: 允许向左和向右滑动来更改曲目
       grid_glow: 缩略图发光效果
       grid_glow_tooltip: 禁用低功耗设备或旧版浏览器的效果
+      search_tracks_first: 在搜索结果中优先显示曲目
     scrolling:
       label: 滚动
       wide: 宽滚动条

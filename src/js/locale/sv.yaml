@@ -328,6 +328,7 @@ search:
     more: 'Alla Spellistor (%{count})'
   tracks:
     title: Låtar
+    more: 'Alla låtar (%{count})'
 track:
   title: Track
   title_window: '%{name} av %{artists} (track)'
@@ -367,6 +368,7 @@ settings:
       wide_scrollbars: Use wide scrollbars
       grid_glow: Thumbnail glow effect
       grid_glow_tooltip: Inaktivera effekten för lågenergi enheter eller äldre webbläsare
+      search_tracks_first: Visa låtar först i sökresultaten
     reporting:
       label: Rapportering
       sublabel: Tillåt rapportering av anonym användarstatistik

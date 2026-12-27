@@ -56,6 +56,7 @@ let initialState = {
     processes: {},
     suppressed_broadcasts: [],
     grid_glow_enabled: true,
+    search_tracks_first: false,
     sort: {},
   },
   mopidy: {

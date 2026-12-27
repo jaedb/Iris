@@ -327,6 +327,7 @@ search:
     more: 'Alle afspeellijsten (%{count})'
   tracks:
     title: Tracks
+    more: 'Alle tracks (%{count})'
 track:
   title: Track
   title_window: '%{name} door %{artists} (track)'
@@ -364,6 +365,7 @@ settings:
       touch_events_tooltip: Maakt het mogelijk om naar links of rechts te vegen om van tracks te veranderen
       grid_glow: Miniatuur gloei effect
       wide_scrollbars: Gebruik brede schuifbalken
+      search_tracks_first: Tracks bovenaan tonen in zoekresultaten
     reporting:
       label: Rapportering
       sublabel: Sta het versturen van anonieme gebruiksstatistieken toe
