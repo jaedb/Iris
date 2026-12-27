@@ -1,4 +1,5 @@
 import { createSelector } from 'reselect';
+import { compact, flatten, zip } from 'lodash';
 import { indexToArray } from './arrays';
 import { getSearchResultKey, isLoading } from './helpers';
 import { i18n } from '../locale';
@@ -70,12 +71,14 @@ const makeLibrarySelector = (name, filtered = true) => createSelector(
 
 const makeSearchResultsSelector = (providers, term, type) => createSelector(
   [getSearchResults],
-  (searchResults) => providers.reduce(
-    (acc, curr) => [
-      ...acc,
-      ...searchResults[getSearchResultKey({ provider: curr, term, type })] || [],
-    ], []),
-  );
+  // Each provider returns its results in order of relevance. Interleave them so that the best
+  // matches of every provider come first, rather than all results of one provider at a time.
+  (searchResults) => compact(flatten(zip(
+    ...providers.map(
+      (provider) => searchResults[getSearchResultKey({ provider, term, type })] || [],
+    ),
+  ))),
+);
 
 const makeProcessProgressSelector = (keys) => createSelector(
   [getProcesses],
@@ -291,7 +294,8 @@ const makeSortSelector = (key, defaultField = 'sort_id') => createSelector(
 const getSortSelector = (state, key, defaultField = 'sort_id') => {
   const result = state.ui.sort[key];
   return [
-    result?.field || defaultField,
+    // null is a valid selection ("as loaded"), so only use the default when nothing is selected
+    result?.field === undefined ? defaultField : result.field,
     result?.reverse || false,
   ];
 };
