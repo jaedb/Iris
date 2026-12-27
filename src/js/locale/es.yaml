@@ -328,6 +328,7 @@ search:
     more: 'Todas las playlists (%{count})'
   tracks:
     title: Pistas
+    more: 'Todas las pistas (%{count})'
 track:
   title: Pista
   title_window: '%{name} por %{artists} (track)'
@@ -366,6 +367,7 @@ settings:
       wide_scrollbars: Usar barras de desplazamiento anchas
       grid_glow: Efecto resplandeciente en miniaturas
       grid_glow_tooltip: Deshabilitar el efecto para dispositivos lentos o navegadores antiguos
+      search_tracks_first: Mostrar primero las pistas en los resultados de búsqueda
     reporting:
       label: Reporte
       sublabel: Permitir reporte de estadísticas de uso anónimas

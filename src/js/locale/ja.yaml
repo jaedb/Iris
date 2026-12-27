@@ -295,6 +295,7 @@ search:
     more: 'すべてのプレイリスト (%{count})'
   tracks:
     title: トラック
+    more: 'すべてのトラック (%{count})'
 track:
   title: トラック
   title_window: '%{name} による %{artists} (トラック)'
@@ -331,6 +332,7 @@ settings:
       touch_events: 再生コントロールにタッチイベントを有効化
       touch_events_tooltip: 左右スワイプでトラックを変更可能
       wide_scrollbars: 広いスクロールバーを使用
+      search_tracks_first: 検索結果でトラックを最初に表示
     reporting:
       label: リポート
       sublabel: 匿名で使用レポートを送信

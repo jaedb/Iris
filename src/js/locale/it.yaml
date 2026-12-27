@@ -324,6 +324,7 @@ search:
     more: 'Tutte le playlist (%{count})'
   tracks:
     title: Tracce
+    more: 'Tutte le tracce (%{count})'
 track:
   title: Traccia
   title_window: '%{name} di %{artists} (track)'
@@ -361,6 +362,7 @@ settings:
       touch_events_tooltip: Consenti scorrimento a sinistra e destra per cambiare traccia
       grid_glow: Effetto bagliore miniature
       grid_glow_tooltip: Disattiva l'effetto per dispositivi poco potenti o browser non recenti
+      search_tracks_first: Mostra prima le tracce nei risultati di ricerca
     scrolling:
       label: Scorrimento
       wide: Barra di scorrimento larga

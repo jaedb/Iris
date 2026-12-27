@@ -267,6 +267,7 @@ search:
     more: 'Alle Wiedergabelisten (%{count})'
   tracks:
     title: Titel
+    more: 'Alle Titel (%{count})'
 track:
   title: Titel
   title_window: '%{name} von %{artists} (Tiel)'
@@ -303,6 +304,7 @@ settings:
       touch_events: Aktivieren Berührungsereignissen zur Steuerungen
       touch_events_tooltip: Ermöglicht Links- und Rechts-Wischen zum Wechseln der Titel
       wide_scrollbars: Breite Bildlaufleisten verwenden
+      search_tracks_first: Titel in Suchergebnissen zuerst anzeigen
     reporting:
       label: Berichterstattung
       sublabel: Erlaubt die Berichterstattung anonymer Nutzungsstatistiken

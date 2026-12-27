@@ -11,10 +11,13 @@ import { makeSearchResultsSelector, getSortSelector } from '../util/selectors';
 import useSearchQuery from '../util/useSearchQuery';
 
 const SORT_KEY = 'search_results';
+const SECTION_LIMIT = 6;
+const TRACKS_FIRST_LIMIT = 10;
 
 const SearchResults = ({
   type,
   all,
+  limit,
 }) => {
   const { term, providers } = useSearchQuery();
   const encodedProviders = providers.join(',').replace(/:/g,'');
@@ -35,8 +38,8 @@ const SearchResults = ({
   }
 
   const resultsCount = results.length;
-  if (all && type !== 'tracks' && results.length > 5) {
-    results = results.slice(0, 6);
+  if (limit) {
+    results = results.slice(0, limit);
   }
 
   return (
@@ -92,28 +95,37 @@ const SearchResults = ({
   );
 };
 
-const AllSearchResults = () => (
-  <>
-    <div className="search-result-sections cf">
-      <section className="search-result-sections__item">
-        <div className="inner">
-          <SearchResults type="artists" all />
+const AllSearchResults = () => {
+  const tracksFirst = useSelector((state) => state.ui.search_tracks_first);
+
+  return (
+    <>
+      {tracksFirst && (
+        <div className="search-result-tracks">
+          <SearchResults type="tracks" all limit={TRACKS_FIRST_LIMIT} />
         </div>
-      </section>
-      <section className="search-result-sections__item">
-        <div className="inner">
-          <SearchResults type="albums" all />
-        </div>
-      </section>
-      <section className="search-result-sections__item">
-        <div className="inner">
-          <SearchResults type="playlists" all />
-        </div>
-      </section>
-    </div>
-    <SearchResults type="tracks" all />
-  </>
-);
+      )}
+      <div className="search-result-sections cf">
+        <section className="search-result-sections__item">
+          <div className="inner">
+            <SearchResults type="artists" all limit={SECTION_LIMIT} />
+          </div>
+        </section>
+        <section className="search-result-sections__item">
+          <div className="inner">
+            <SearchResults type="albums" all limit={SECTION_LIMIT} />
+          </div>
+        </section>
+        <section className="search-result-sections__item">
+          <div className="inner">
+            <SearchResults type="playlists" all limit={SECTION_LIMIT} />
+          </div>
+        </section>
+      </div>
+      {!tracksFirst && <SearchResults type="tracks" all />}
+    </>
+  );
+};
 
 export {
   SearchResults,

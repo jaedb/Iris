@@ -302,6 +302,11 @@ class Settings extends React.Component {
                 label={i18n('settings.interface.behavior.grid_glow')}
                 tooltip={i18n('settings.interface.behavior.grid_glow_tooltip')}
               />
+              <CheckboxSetting
+                name="search_tracks_first"
+                checked={!!ui.search_tracks_first}
+                label={i18n('settings.interface.behavior.search_tracks_first')}
+              />
             </div>
           </div>
 

@@ -348,6 +348,7 @@ search:
     more: 'Все плейлисты (%{count})'
   tracks:
     title: Треки
+    more: 'Все треки (%{count})'
 track:
   title: Трек
   title_window: '%{name} by %{artists} (track)'
@@ -386,6 +387,7 @@ settings:
       touch_events_tooltip: Позволяет свапать влево и вправо для переключения дорожек
       grid_glow: Эффект свечения миниатюры
       grid_glow_tooltip: Отключить эффект для маломощных устройств или старых браузеров.
+      search_tracks_first: Показывать треки первыми в результатах поиска
     scrolling:
       label: Прокрутка
       wide: Широкие полосы прокрутки

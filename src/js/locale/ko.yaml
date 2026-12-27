@@ -352,6 +352,7 @@ search:
     more: '모든 재생목록 (%{count})'
   tracks:
     title: 트랙
+    more: '모든 트랙 (%{count})'
 track:
   title: 트랙
   title_window: '%{artists}의 %{name} (트랙)'
@@ -390,6 +391,7 @@ settings:
       touch_events_tooltip: 좌-우 스와이프를 사용하여 트랙 변경을 허용합니다
       grid_glow: 섬네일 반짝이는 효과
       grid_glow_tooltip: 낮은 전력 장치 또는 오래된 브라우저에서 효과를 비활성화합니다
+      search_tracks_first: 검색 결과에서 트랙을 먼저 표시
     scrolling:
       label: 스크롤
       wide: 넓은 스크롤바
