@@ -1,0 +1,45 @@
+/**
+ * Warm scrollbars: slim, rounded and softly glowing, on a transparent track so that they
+ * suit both the dark and light themes
+ **/
+.app-inner.notouch {
+  main,
+  .sidebar,
+  .sidebar *,
+  .modal,
+  .modal *,
+  .context-menu,
+  .context-menu *,
+  .dropdown-field * {
+    &::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      min-height: 48px;
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffc56b, #f58a4b 55%, #d9574a) padding-box;
+
+      &:hover {
+        border-width: 2px;
+        background: linear-gradient(180deg, #ffd58f, #ff9d5c 55%, #ec6a5a) padding-box;
+      }
+
+      &:active {
+        border-width: 2px;
+        background: linear-gradient(180deg, #ffe0a8, #ffb074 55%, #f57f6c) padding-box;
+      }
+    }
+  }
+
+  &.wide-scrollbar main::-webkit-scrollbar {
+    width: 18px;
+  }
+}

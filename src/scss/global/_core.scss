@@ -120,48 +120,8 @@ main {
 	 **/
   -webkit-overflow-scrolling: touch;
 
-  .notouch.wide-scrollbar & {
-    &::-webkit-scrollbar {
-      width: 18px;
-    }
-  }
-
   @include responsive($bp_medium) {
     padding-left: 0;
-  }
-
-  .notouch & {
-    &::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: colour('dark_grey');
-    }
-
-    &::-webkit-scrollbar-thumb {
-      @include animate();
-      background: colour('grey');
-
-      &:hover {
-        background: lighten(colour('grey'), 10%);
-      }
-    }
-  }
-
-  .notouch & {
-    &::-webkit-scrollbar-track {
-      background: colour('white');
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: colour('light_grey');
-
-      &:hover {
-        background: darken(colour('light_grey'), 10%);
-      }
-    }
   }
 
   .hide-scrollbars & {
