@@ -8,6 +8,7 @@ import SearchForm from '../components/Fields/SearchForm';
 import { AllSearchResults, SearchResults } from '../components/SearchResults';
 import { startSearch } from '../services/core/actions';
 import {
+  set,
   setSort,
   hideContextMenu,
   setWindowTitle,
@@ -26,6 +27,7 @@ const Search = () => {
     type,
     providers,
     allProviders,
+    excludedProviders,
     providersString,
   } = useSearchQuery();
   const [sortField, sortReverse] = useSelector(
@@ -56,6 +58,13 @@ const Search = () => {
   const onReset = () => navigate('/search');
 
   const onProvidersChange = (providers) => {
+    // Remember what is deselected (rather than selected), so newly-added sources are included
+    dispatch(set({
+      search_excluded_providers: [
+        ...excludedProviders.filter((provider) => !allProviders.includes(provider)),
+        ...allProviders.filter((provider) => !providers.includes(provider)),
+      ],
+    }));
     updateSearchQuery(term, providers)
     dispatch(hideContextMenu());
   }
