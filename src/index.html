@@ -196,5 +196,45 @@
 	document.body.appendChild(js);
 
 </script>
+<script type="text/javascript">
+	// Installed apps can keep running, or keep loading, an old version for a long time. Whenever
+	// the app is opened or brought back to the foreground, check if there is a newer build.
+	(function(){
+		if (<%= isDevServer %> || !window.fetch) return;
+
+		var base = '<%= baseHref %>';
+		var checking = false;
+		var clearCache = function() {
+			return window.caches ? caches.delete('iris').catch(function(){}) : Promise.resolve();
+		};
+		var refresh = function(url) {
+			return fetch(url, { cache: 'reload' }).catch(function(){});
+		};
+		var checkForUpdate = function() {
+			if (checking || document.visibilityState !== 'visible') return;
+			checking = true;
+
+			fetch(base + '?update_check=' + Date.now(), { cache: 'no-store' })
+				.then(function(response){ return response.ok ? response.text() : ''; })
+				.then(function(html){
+					var match = html.match(/var build = "(\d+)"/);
+					if (!match || match[1] === build) return;
+
+					// Only try once per build, so we can never end up in a reload loop
+					if (sessionStorage.getItem('iris_updated_to') === match[1]) return;
+					sessionStorage.setItem('iris_updated_to', match[1]);
+
+					return clearCache()
+						.then(function(){ return Promise.all([refresh(base), refresh(window.location.href)]); })
+						.then(function(){ window.location.reload(); });
+				})
+				.catch(function(error){ console.debug('Could not check for updates', error); })
+				.then(function(){ checking = false; });
+		};
+
+		document.addEventListener('visibilitychange', checkForUpdate);
+		window.addEventListener('pageshow', checkForUpdate);
+	})();
+</script>
 </html>
 
